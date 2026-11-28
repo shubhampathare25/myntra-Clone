@@ -6,6 +6,7 @@ function UserLogin() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleGoogleLogin = useGoogleLogin({
     onSuccess: (tokenResponse) => {
@@ -19,8 +20,13 @@ function UserLogin() {
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
+    setLoading(true);
     console.log("Normal login:", { email, password });
-    navigate("/");
+
+    setTimeout(() => {
+      setLoading(false);
+      navigate("/");
+    }, 1000);
   };
 
   return (
@@ -39,6 +45,7 @@ function UserLogin() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter email"
               required
+              disabled={loading}
             />
           </div>
 
@@ -51,11 +58,16 @@ function UserLogin() {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter password"
               required
+              disabled={loading}
             />
           </div>
 
-          <button type="submit" className="btn login-submit-btn w-100">
-            Login
+          <button
+            type="submit"
+            className="btn login-submit-btn w-100"
+            disabled={loading}
+          >
+            {loading ? "Please wait..." : "Login"}
           </button>
         </form>
 
@@ -69,6 +81,7 @@ function UserLogin() {
           type="button"
           className="btn google-login-btn w-100"
           onClick={() => handleGoogleLogin()}
+          disabled={loading}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
             <path
