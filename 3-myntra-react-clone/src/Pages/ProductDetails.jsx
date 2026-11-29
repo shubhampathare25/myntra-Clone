@@ -48,7 +48,6 @@ const ProductDetails = () => {
   return (
     <div className="product_details_container">
       <div className="product_top_section">
-        
         {/* Left: Images */}
         <div className="product_image_wrapper">
           <div>
@@ -128,7 +127,8 @@ const ProductDetails = () => {
           <div className="product_selector_block">
             <div className="selector_header">
               <span className="selector_title">
-                Select color: <span className="selected_color_span">{selectedColor}</span>
+                Select color:{" "}
+                <span className="selected_color_span">{selectedColor}</span>
               </span>
               <span className="selector_required">Required</span>
             </div>
@@ -207,28 +207,20 @@ const ProductDetails = () => {
       {/* Reviews Section */}
       <div className="reviews_section_wrapper">
         <div>
-          <span className="section_tag_title">
-            VERIFIED CUSTOMER FEEDBACK
-          </span>
-          <h3 className="section_main_heading">
-            Reviews (0)
-          </h3>
+          <span className="section_tag_title">VERIFIED CUSTOMER FEEDBACK</span>
+          <h3 className="section_main_heading">Reviews (0)</h3>
           <p className="no_reviews_text">No reviews yet.</p>
         </div>
-        <span className="review_login_prompt">
+        <Link to="/login" className="review_login_prompt">
           Log in to review after purchase
-        </span>
+        </Link>
       </div>
 
       {/* Related Products Section */}
       {relatedProducts.length > 0 && (
         <div className="related_products_section">
-          <span className="section_tag_title">
-            YOU MAY ALSO LIKE
-          </span>
-          <h4 className="section_main_heading">
-            Related products
-          </h4>
+          <span className="section_tag_title">YOU MAY ALSO LIKE</span>
+          <h4 className="section_main_heading">Related products</h4>
           <div className="scrollable_cards_container">
             {relatedProducts.map((item) => {
               const isItemWishlisted = wishlistItems.includes(item.id);
@@ -316,12 +308,8 @@ const ProductDetails = () => {
       {/* Recently Viewed Section */}
       {recentlyViewed.length > 0 && (
         <div className="recently_viewed_section">
-          <span className="section_tag_title">
-            Continue Exploring
-          </span>
-          <h4 className="section_main_heading">
-            Recently viewed
-          </h4>
+          <span className="section_tag_title">Continue Exploring</span>
+          <h4 className="section_main_heading">Recently viewed</h4>
           <div className="scrollable_cards_container">
             {recentlyViewed.slice(0, 4).map((item) => {
               const isItemWishlisted = wishlistItems.includes(item.id);
