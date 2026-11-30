@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { bagActions } from "../store/bagSlice";
 import { wishlistActions } from "../store/wishlistSlice";
@@ -8,6 +8,7 @@ import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 
 const ProductDetails = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const items = useSelector((store) => store.items || []);
@@ -15,7 +16,7 @@ const ProductDetails = () => {
 
   const [selectedSize, setSelectedSize] = useState("");
   const [selectedColor, setSelectedColor] = useState("Black");
-  const [quantity, setQuantity] = useState(21);
+  const [quantity, setQuantity] = useState(1);
   const [recentlyViewed, setRecentlyViewed] = useState([]);
 
   const bagItems = useSelector((store) => store.bag);
@@ -44,6 +45,10 @@ const ProductDetails = () => {
       (item) => item.category === product.category && item.id !== product.id,
     )
     .slice(0, 4);
+
+  const handlePlanOutfitClick = () => {
+    navigate("/login");
+  };
 
   return (
     <div className="product_details_container">
@@ -76,7 +81,7 @@ const ProductDetails = () => {
 
         {/* Right: Info */}
         <div className="product_info_section">
-          <h2>{product.company}</h2>
+          <h2 className="product_brand_label">{product.company}</h2>
           <p className="product_item_name_text">{product.item_name}</p>
 
           <div className="product_rating_row">
@@ -90,10 +95,10 @@ const ProductDetails = () => {
 
           <div className="product_price_row">
             <span className="product_current_price_text">
-              Rs {product.current_price}
+              ₹{Number(product.current_price).toLocaleString("en-IN")}
             </span>
             <span className="product_original_price_text">
-              Rs {product.original_price}
+              ₹{Number(product.original_price).toLocaleString("en-IN")}
             </span>
             <span className="product_discount_text">
               ({product.discount_percentage}% OFF)
@@ -104,6 +109,10 @@ const ProductDetails = () => {
             <span className="product_stock_text">In stock</span>
           </div>
 
+          {product.description && (
+            <p className="product_description_text">{product.description}</p>
+          )}
+
           {/* Size Selector */}
           <div className="product_selector_block">
             <div className="selector_header">
@@ -113,6 +122,7 @@ const ProductDetails = () => {
             <div className="selector_options_row">
               {["7", "8", "9", "10"].map((size) => (
                 <button
+                  type="button"
                   key={size}
                   onClick={() => setSelectedSize(size)}
                   className={`size_btn ${selectedSize === size ? "active" : ""}`}
@@ -135,6 +145,7 @@ const ProductDetails = () => {
             <div className="selector_options_row">
               {["Black", "Grey"].map((color) => (
                 <button
+                  type="button"
                   key={color}
                   onClick={() => setSelectedColor(color)}
                   className={`color_btn ${selectedColor === color ? "active" : ""}`}
@@ -153,6 +164,7 @@ const ProductDetails = () => {
             </div>
             <div className="quantity_box_control">
               <button
+                type="button"
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
                 className="qty_btn"
               >
@@ -160,6 +172,7 @@ const ProductDetails = () => {
               </button>
               <span className="qty_number_display">{quantity}</span>
               <button
+                type="button"
                 onClick={() => setQuantity(Math.min(21, quantity + 1))}
                 className="qty_btn"
               >
@@ -171,6 +184,7 @@ const ProductDetails = () => {
           {/* Buttons */}
           <div className="product_action_buttons_row">
             <button
+              type="button"
               className="add_to_cart_btn"
               onClick={() => dispatch(bagActions.addToBag(product.id))}
             >
@@ -178,6 +192,7 @@ const ProductDetails = () => {
               {elementFoundInBag ? "REMOVE FROM BAG" : "ADD TO CART"}
             </button>
             <button
+              type="button"
               className="wishlist_btn"
               onClick={() =>
                 isWishlisted
@@ -194,12 +209,34 @@ const ProductDetails = () => {
             </button>
           </div>
 
+          {/* Plan Outfits Button (Cart button sarkhi size + Login navigation) */}
+          <div className="plan_outfit_row">
+            <button
+              type="button"
+              className="plan_outfit_btn"
+              onClick={handlePlanOutfitClick}
+            >
+              Plan outfits with this product
+            </button>
+          </div>
+
           {/* Product Information Box */}
-          <div className="product_info_box_card">
+            <div className="product_info_box_card">
             <p className="product_info_title">Product information</p>
-            <p className="product_info_item">Category: {product.category}</p>
-            <p className="product_info_item">Return policy: 14 day returns</p>
-            <p className="product_info_item">Delivery: 13 Oct 2026</p>
+            <p className="product_info_item">
+              <span className="info_label_dark">Category:</span>{" "}
+              {product.category}
+            </p>
+            <p className="product_info_item">
+              <span className="info_label_dark">Return policy:</span> 14 day
+              returns
+            </p>
+            <p className="product_info_item">
+              <span className="info_label_dark">Indicative delivery:</span>{" "}
+              Estimated delivery in 2–4 days after order placement. This is an
+              estimate, not a guaranteed date; your order estimate is set when
+              you place it.
+            </p>
           </div>
         </div>
       </div>
@@ -277,11 +314,11 @@ const ProductDetails = () => {
 
                     <div className="card_price_section">
                       <span className="card_current_price">
-                        Rs {item.current_price}
+                        ₹{Number(item.current_price).toLocaleString("en-IN")}
                       </span>
                       {item.original_price && (
                         <span className="card_original_price">
-                          Rs {item.original_price}
+                          ₹{Number(item.original_price).toLocaleString("en-IN")}
                         </span>
                       )}
                       {item.discount_percentage && (
@@ -293,6 +330,7 @@ const ProductDetails = () => {
                   </Link>
 
                   <button
+                    type="button"
                     className="card_btn"
                     onClick={() => dispatch(bagActions.addToBag(item.id))}
                   >
@@ -366,11 +404,11 @@ const ProductDetails = () => {
 
                     <div className="card_price_section">
                       <span className="card_current_price">
-                        Rs {item.current_price}
+                        ₹{Number(item.current_price).toLocaleString("en-IN")}
                       </span>
                       {item.original_price && (
                         <span className="card_original_price">
-                          Rs {item.original_price}
+                          ₹{Number(item.original_price).toLocaleString("en-IN")}
                         </span>
                       )}
                       {item.discount_percentage && (
@@ -382,6 +420,7 @@ const ProductDetails = () => {
                   </Link>
 
                   <button
+                    type="button"
                     className="card_btn"
                     onClick={() => dispatch(bagActions.addToBag(item.id))}
                   >
