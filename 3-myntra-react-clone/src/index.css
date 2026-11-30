@@ -1558,6 +1558,11 @@ max-width: 1200px;
   gap: 15px;
 }
 
+.product_info_label {
+  color: #111827;
+  font-weight: 700;
+}
+
 .size_btn {
   width: 45px;
   height: 45px;
@@ -2888,4 +2893,93 @@ button.btn-add-bag:hover,
 .login-signup-link:hover {
   text-decoration: underline;
   color: #563621;
+}
+
+.product_brand_label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #57534e;
+  margin-bottom: 4px;
+}
+
+.product_item_name_text {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 500;
+  color: #1c1917;
+  margin: 4px 0 12px;
+}
+
+.product_description_text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #57534e;
+  margin: 12px 0 18px;
+}
+
+.product_stock_text {
+  color: #b45309;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.plan_outfit_row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  width: 50%;
+}
+
+.plan_outfit_btn {
+  flex: 1;
+  min-height: 48px;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  color: #1c1917;
+  border: 1px solid #d6d3d1;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plan_outfit_spacer {
+  flex: 1;
+}
+.plan_outfit_btn:hover {
+  border-color: #1c1917;
+  background-color: #fafaf9;
+}
+
+.product_info_box_card {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border: 1px solid #eceae4;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.product_info_title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.product_info_item {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4b5563;
+  margin: 8px 0;
+}
+
+.info_label_dark {
+  color: #111827;
+  font-weight: 600;
 }
