@@ -36,9 +36,32 @@ const ProductDetails = () => {
     }
   }, [product]);
 
+  useEffect(() => {
+    setSelectedSize("");
+    setSelectedColor("Black");
+    setQuantity(1);
+  }, [id]);
+
   if (!product) {
     return <h2 className="product_not_found">Product not found!</h2>;
   }
+
+const isAccessoryOrGift =
+    String(product.id) === "006" ||
+    String(product.id) === "012" ||
+    product.category?.toLowerCase().includes("accessor") ||
+    product.subcategory?.toLowerCase().includes("accessor") ||
+    product.item_name?.toLowerCase().includes("accessory") ||
+    product.item_name?.toLowerCase().includes("gift") ||
+    product.item_name?.toLowerCase().includes("belt") ||
+    product.item_name?.toLowerCase().includes("wallet") ||
+    product.item_name?.toLowerCase().includes("bag") ||
+    product.item_name?.toLowerCase().includes("handbag") ||
+    product.item_name?.toLowerCase().includes("purse") ||
+    product.item_name?.toLowerCase().includes("tote");
+
+  const showSize = !isAccessoryOrGift;
+  const showColor = !isAccessoryOrGift;
 
   const relatedProducts = items
     .filter(
@@ -106,7 +129,19 @@ const ProductDetails = () => {
           </div>
 
           <div className="product_stock_row">
-            <span className="product_stock_text">In stock</span>
+            <span
+              className={`product_stock_text ${
+                showSize && !selectedSize ? "select_prompt" : ""
+              }`}
+            >
+              {!showSize
+                ? product.inStock === false
+                  ? "Out of stock"
+                  : "In stock"
+                : selectedSize
+                  ? "In stock"
+                  : "Select options to see availability"}
+            </span>
           </div>
 
           {product.description && (
@@ -114,47 +149,57 @@ const ProductDetails = () => {
           )}
 
           {/* Size Selector */}
-          <div className="product_selector_block">
-            <div className="selector_header">
-              <span className="selector_title">Select size</span>
-              <span className="selector_required">Required</span>
+          {showSize && (
+            <div className="product_selector_block">
+              <div className="selector_header">
+                <span className="selector_title">Select size</span>
+                {!selectedSize && (
+                  <span className="selector_required">Required</span>
+                )}
+              </div>
+              <div className="selector_options_row">
+                {["7", "8", "9", "10"].map((size) => (
+                  <button
+                    type="button"
+                    key={size}
+                    onClick={() => setSelectedSize(size)}
+                    className={`size_btn ${selectedSize === size ? "active" : ""}`}
+                  >
+                    {size}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="selector_options_row">
-              {["7", "8", "9", "10"].map((size) => (
-                <button
-                  type="button"
-                  key={size}
-                  onClick={() => setSelectedSize(size)}
-                  className={`size_btn ${selectedSize === size ? "active" : ""}`}
-                >
-                  {size}
-                </button>
-              ))}
-            </div>
-          </div>
+          )}
 
           {/* Color Selector */}
-          <div className="product_selector_block">
-            <div className="selector_header">
-              <span className="selector_title">
-                Select color:{" "}
-                <span className="selected_color_span">{selectedColor}</span>
-              </span>
-              <span className="selector_required">Required</span>
+          {showColor && (
+            <div className="product_selector_block">
+              <div className="selector_header">
+                <span className="selector_title">
+                  Select color:{" "}
+                  <span className="selected_color_span">{selectedColor}</span>
+                </span>
+                {!selectedColor && (
+                  <span className="selector_required">Required</span>
+                )}
+              </div>
+              <div className="selector_options_row">
+                {["Black", "Grey"].map((color) => (
+                  <button
+                    type="button"
+                    key={color}
+                    onClick={() => setSelectedColor(color)}
+                    className={`color_btn ${
+                      selectedColor === color ? "active" : ""
+                    }`}
+                  >
+                    {color}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="selector_options_row">
-              {["Black", "Grey"].map((color) => (
-                <button
-                  type="button"
-                  key={color}
-                  onClick={() => setSelectedColor(color)}
-                  className={`color_btn ${selectedColor === color ? "active" : ""}`}
-                >
-                  {color}
-                </button>
-              ))}
-            </div>
-          </div>
+          )}
 
           {/* Quantity & Available */}
           <div className="quantity_section_wrapper">
@@ -188,7 +233,6 @@ const ProductDetails = () => {
               className="add_to_cart_btn"
               onClick={() => dispatch(bagActions.addToBag(product.id))}
             >
-              <GrAddCircle className="btn_icon_white" />{" "}
               {elementFoundInBag ? "REMOVE FROM BAG" : "ADD TO CART"}
             </button>
             <button
@@ -209,7 +253,7 @@ const ProductDetails = () => {
             </button>
           </div>
 
-          {/* Plan Outfits Button (Cart button sarkhi size + Login navigation) */}
+          {/* Plan Outfits Button */}
           <div className="plan_outfit_row">
             <button
               type="button"
@@ -221,7 +265,7 @@ const ProductDetails = () => {
           </div>
 
           {/* Product Information Box */}
-            <div className="product_info_box_card">
+          <div className="product_info_box_card">
             <p className="product_info_title">Product information</p>
             <p className="product_info_item">
               <span className="info_label_dark">Category:</span>{" "}
