@@ -1594,8 +1594,7 @@ max-width: 1200px;
   flex: 1;
   padding: 14px;
   font-weight: bold;
-  background-color: #141b2d !important; /* Default Black/Dark */
-  color: #fff !important;
+  color: #111827 !important;
   border: none !important;
   border-radius: 4px;
   cursor: pointer;
@@ -2941,8 +2940,9 @@ button.btn-add-bag:hover,
   color: #1c1917;
   border: 1px solid #d6d3d1;
   border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -2982,4 +2982,23 @@ button.btn-add-bag:hover,
 .info_label_dark {
   color: #111827;
   font-weight: 600;
+}
+
+.product_price_row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.product_stock_row {
+  margin-top: 2px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.product_selector_block {
+  margin-top: 10px;
+  margin-bottom: 14px;
 }
