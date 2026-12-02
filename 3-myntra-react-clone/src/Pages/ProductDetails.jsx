@@ -14,8 +14,42 @@ const ProductDetails = () => {
   const items = useSelector((store) => store.items || []);
   const product = items.find((item) => String(item.id) === String(id));
 
+  const isAccessoryOrGift = product
+    ? String(product.id) === "006" ||
+      String(product.id) === "012" ||
+      product.category?.toLowerCase().includes("accessor") ||
+      product.subcategory?.toLowerCase().includes("accessor") ||
+      product.item_name?.toLowerCase().includes("accessory") ||
+      product.item_name?.toLowerCase().includes("gift") ||
+      product.item_name?.toLowerCase().includes("belt") ||
+      product.item_name?.toLowerCase().includes("wallet") ||
+      product.item_name?.toLowerCase().includes("bag") ||
+      product.item_name?.toLowerCase().includes("handbag") ||
+      product.item_name?.toLowerCase().includes("purse") ||
+      product.item_name?.toLowerCase().includes("tote")
+    : false;
+
+  const availableSizes = product
+    ? Array.isArray(product.sizes) && product.sizes.length > 0
+      ? product.sizes
+      : !isAccessoryOrGift
+        ? ["7", "8", "9", "10"]
+        : []
+    : [];
+
+  const availableColors = product
+    ? Array.isArray(product.colors)
+      ? product.colors
+      : !isAccessoryOrGift
+        ? ["Black", "Grey"]
+        : []
+    : [];
+
+  const showSize = availableSizes.length > 0;
+  const showColor = availableColors.length > 0;
+
   const [selectedSize, setSelectedSize] = useState("");
-  const [selectedColor, setSelectedColor] = useState("Black");
+  const [selectedColor, setSelectedColor] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [recentlyViewed, setRecentlyViewed] = useState([]);
 
@@ -38,30 +72,13 @@ const ProductDetails = () => {
 
   useEffect(() => {
     setSelectedSize("");
-    setSelectedColor("Black");
+    setSelectedColor(availableColors[0] || "");
     setQuantity(1);
-  }, [id]);
+  }, [id, product?.id]);
 
   if (!product) {
     return <h2 className="product_not_found">Product not found!</h2>;
   }
-
-const isAccessoryOrGift =
-    String(product.id) === "006" ||
-    String(product.id) === "012" ||
-    product.category?.toLowerCase().includes("accessor") ||
-    product.subcategory?.toLowerCase().includes("accessor") ||
-    product.item_name?.toLowerCase().includes("accessory") ||
-    product.item_name?.toLowerCase().includes("gift") ||
-    product.item_name?.toLowerCase().includes("belt") ||
-    product.item_name?.toLowerCase().includes("wallet") ||
-    product.item_name?.toLowerCase().includes("bag") ||
-    product.item_name?.toLowerCase().includes("handbag") ||
-    product.item_name?.toLowerCase().includes("purse") ||
-    product.item_name?.toLowerCase().includes("tote");
-
-  const showSize = !isAccessoryOrGift;
-  const showColor = !isAccessoryOrGift;
 
   const relatedProducts = items
     .filter(
@@ -158,7 +175,7 @@ const isAccessoryOrGift =
                 )}
               </div>
               <div className="selector_options_row">
-                {["7", "8", "9", "10"].map((size) => (
+                {availableSizes.map((size) => (
                   <button
                     type="button"
                     key={size}
@@ -185,7 +202,7 @@ const isAccessoryOrGift =
                 )}
               </div>
               <div className="selector_options_row">
-                {["Black", "Grey"].map((color) => (
+                {availableColors.map((color) => (
                   <button
                     type="button"
                     key={color}
