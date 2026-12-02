@@ -1564,17 +1564,22 @@ max-width: 1200px;
 }
 
 .size_btn {
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
+  min-width: 54px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 6px;
   border: 1px solid #ccc;
   background: #fff;
+  color: #282c3f;
+  font-size: 13px;
   font-weight: bold;
+  white-space: nowrap;
   cursor: pointer;
 }
 
 .size_btn.active {
   border: 2px solid #ff3f6c;
+  background: #fff5f7;
   color: #ff3f6c;
 }
 
