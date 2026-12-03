@@ -1510,13 +1510,15 @@ max-width: 1200px;
 
 .product_top_section {
   display: flex;
-  gap: 40px;
+  align-items: flex-start;
+  gap: 28px;
 }
 
 .product_image_wrapper {
-  flex: 1;
   display: flex;
-  gap: 15px;
+  gap: 12px;
+  position: sticky;
+  top: 20px;
 }
 
 .thumbnail_img {
@@ -1545,6 +1547,10 @@ max-width: 1200px;
   border-radius: 8px;
   transition: transform 0.3s ease-in-out;
   cursor: pointer;
+  display: flex;
+  gap: 12px;
+  position: sticky;
+  top: 20px;
 }
 
 .main_product_img:hover {
@@ -1910,8 +1916,8 @@ max-width: 1200px;
 }
 
 .reviews_section_wrapper {
-  margin-top: 40px;
-  border-top: 1px solid #eaeaec;
+  margin-top: 24px;
+  border-top: 16px;
   padding-top: 30px;
   display: flex;
   justify-content: space-between;
