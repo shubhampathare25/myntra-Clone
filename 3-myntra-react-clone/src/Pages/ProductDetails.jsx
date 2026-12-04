@@ -29,13 +29,13 @@ const ProductDetails = () => {
       product.item_name?.toLowerCase().includes("tote")
     : false;
 
-  const availableSizes = product
-    ? Array.isArray(product.sizes) && product.sizes.length > 0
-      ? product.sizes
-      : !isAccessoryOrGift
-        ? ["7", "8", "9", "10"]
-        : []
-    : [];
+const availableSizes = product
+  ? Array.isArray(product.sizes)
+    ? product.sizes
+    : !isAccessoryOrGift
+      ? ["7", "8", "9", "10"]
+      : []
+  : [];
 
   const availableColors = product
     ? Array.isArray(product.colors)
@@ -80,11 +80,14 @@ const ProductDetails = () => {
     return <h2 className="product_not_found">Product not found!</h2>;
   }
 
-  const relatedProducts = items
-    .filter(
-      (item) => item.category === product.category && item.id !== product.id,
-    )
-    .slice(0, 4);
+ const relatedProducts = items
+  .filter(
+    (item) =>
+      String(item.category).toLowerCase() ===
+        String(product.category).toLowerCase() &&
+      String(item.id) !== String(product.id),
+  )
+  .slice(0, 4);
 
   const handlePlanOutfitClick = () => {
     navigate("/login");
