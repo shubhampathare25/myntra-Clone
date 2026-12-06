@@ -20,12 +20,18 @@ const FetchItems = () => {
         dispatch(fetchStatusActions.markFetchDone());
         dispatch(fetchStatusActions.markFetchingFinished());
         dispatch(itemsActions.addInitialItems(items[0]));
+      })
+
+    .catch((err) => {
+        if (err.name === "AbortError") return;
+        console.error("Failed to fetch items:", err);
+        dispatch(fetchStatusActions.markFetchingFinished());
       });
 
     return () => {
       controller.abort();
     };
-  }, [fetchStatus]);
+  }, [fetchStatus.fetchDone, dispatch]);
 
   return <></>;
 };
